@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Jiju!</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; background-color: #f0f4f8; text-align: center; color: #2d3436; overflow-x: hidden; }
+        header { background: linear-gradient(135deg, #6c5ce7, #a29bfe); color: white; padding: 100px 20px; position: relative; }
+        
+        .container { max-width: 950px; margin: -50px auto 40px; background: white; padding: 40px; border-radius: 30px; box-shadow: 0 20px 40px rgba(0,0,0,0.1); position: relative; z-index: 10; }
+        
+        /* Floating Photos in the empty spaces */
+        .floating-pic {
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 50%; /* Makes them circular */
+            border: 5px solid white;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            z-index: 5;
+            display: none; /* Hidden on small mobile screens to avoid overlap */
+        }
+
+        @media (min-width: 1200px) {
+            .floating-pic { display: block; }
+            .pic-left { left: -180px; top: 50px; transform: rotate(-10deg); }
+            .pic-right { right: -180px; top: 80px; transform: rotate(10deg); }
+        }
+
+        h1 { font-size: 3.5rem; margin: 0; }
+        .wish-text { font-size: 1.25rem; line-height: 1.8; color: #444; text-align: left; background: #fdfbff; padding: 30px; border-left: 8px solid #6c5ce7; border-radius: 10px; margin-bottom: 40px; }
+        .signature { text-align: right; font-weight: bold; font-style: italic; color: #6c5ce7; margin-top: 20px; font-size: 1.4rem; }
+        
+        .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 35px; padding: 20px; }
+        .gallery img { 
+            width: 100%; height: 320px; object-fit: cover; border-radius: 15px; 
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15); border: 8px solid white;
+            opacity: 0; transform: translateY(50px); transition: all 0.8s ease-out; 
+        }
+
+        /* Tilting Logic */
+        .gallery img:nth-child(3n+1) { transform: translateY(50px) rotate(-5deg); }
+        .gallery img:nth-child(3n+3) { transform: translateY(50px) rotate(5deg); }
+        .gallery img.appear { opacity: 1; transform: translateY(0) rotate(0); }
+        .gallery img.appear:nth-child(3n+1) { transform: translateY(0) rotate(-5deg); }
+        .gallery img.appear:nth-child(3n+3) { transform: translateY(0) rotate(5deg); }
+
+        .gallery img:hover { transform: scale(1.05) rotate(0deg) !important; z-index: 20; transition: 0.3s; }
+        footer { padding: 60px; color: #b2bec3; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Happy Birthday, Jiju! 🎮</h1>
+        <p style="font-size: 1.2rem; opacity: 0.9;">April 26th, 2026</p>
+    </header>
+
+    <div class="container">
+        <img src="Pic 1.jpg" class="floating-pic pic-left" alt="Memory Left">
+        <img src="Pic 2.jpg" class="floating-pic pic-right" alt="Memory Right">
+
+        <div class="wish-text">
+            <p>Happy Birthday Jiju!</p>
+            <p>I was thinking about how you know me since I was only 1 year old baby. Now I am 16, and in all these years, you are not just my Jiju, but like my own big brother and a best friend.</p>
+            <p>I still remember how you first showed me gaming. If you didn't introduce me to games, I would never know how much fun they are! Thank you for always being there for me while I was growing up and for teaching me so many things.</p>
+            <p>I hope you have a great birthday today with lots of happiness and some time for gaming too. You are the best, Jiju!</p>
+            <div class="signature">~From Sale Sahab-Obhi</div>
+        </div>
+
+        <h2 style="margin-bottom: 40px; color: #6c5ce7; font-size: 2rem;">Leveling Up Since 2010(birth) 📸</h2>
+        
+        <div class="gallery">
+            <img src="Pic 1.jpg">
+            <img src="Pic 2.jpg">
+            <img src="Pic 3.jpg">
+            <img src="Pic 4.jpg">
+            <img src="Pic 5.jpg">
+            <img src="Pic 6.jpg">
+            <img src="Pic 7.jpg">
+            <img src="Pic 8.jpg">
+            <img src="Pic 9.jpg">
+        </div>
+    </div>
+
+    <footer>
+        <p>Built with ❤️ by Obhi</p>
+    </footer>
+
+    <script>
+        window.onload = function() {
+            confetti({ particleCount: 150, spread: 70, origin: { y: 0.6 } });
+        };
+        const images = document.querySelectorAll('.gallery img');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) { entry.target.classList.add('appear'); }
+            });
+        }, { threshold: 0.1 });
+        images.forEach(img => { observer.observe(img); });
+    </script>
+
+</body>
+</html>
